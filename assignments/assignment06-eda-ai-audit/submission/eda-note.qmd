@@ -1,0 +1,74 @@
+# EDA Note
+
+Setup
+
+```{r}
+library(readr)
+library(dplyr)
+library(knitr)
+library(tidyverse)
+
+
+nhanes <- read_csv("examples/nhanes-equity/data/nhanes_equity_v6.csv", show_col_types = FALSE)
+```
+
+## Cohort
+
+We restricted the prepared NHANES dataset to only include records of adults age 20-80 (inclusive). The missing BMI and IncomeGroup rows were counted. They would later be removed, and only complete cases were kept for the analysis. 
+
+```{r}
+adult_cohort <- nhanes |>
+  filter(Age >= 20, Age <= 80)
+
+cohort_counts <- tibble(
+  step = c("Prepared file", "After age 20-80 restriction"),
+  n = c(nrow(nhanes), nrow(adult_cohort))
+)
+
+kable(cohort_counts)
+```
+
+## Missingness
+
+```{r}
+key_vars <- c("BMI", "Age", "IncomeGroup", "Gender", "Race", "Cycle")
+
+missingness <- tibble(variable = key_vars) |>
+  mutate(
+    missing_n = vapply(
+      adult_cohort[key_vars],
+      function(x) sum(is.na(x)),
+      numeric(1)
+    ),
+    missing_percent = round(100 * missing_n / nrow(adult_cohort), 1)
+  )
+
+kable(missingness)
+```
+
+## Tabe 1-style summary
+
+```{r}
+complete_cases <- adult_cohort |>
+  filter(!is.na(Age), !is.na(BMI), !is.na(IncomeGroup))
+
+table1 <- complete_cases |>
+  group_by(IncomeGroup) |>
+  summarise(
+     N = n(),
+    `BMI, mean (SD)` = sprintf("%.1f (%.1f)", mean(BMI), sd(BMI)),
+    `Age, mean (SD)` = sprintf("%.1f (%.1f)", mean(Age), sd(Age)),
+    .groups = "drop"
+  )
+
+write_csv(
+  table1,
+  "assignments/assignment06-eda-ai-audit/submission/table1.csv"
+)
+
+kable(table1)
+```
+
+## Methods Note
+
+We used the prepared NHANES dataset and restricted the cohort to records of adults age 20-80 (inclusive). The missingness for key variables was reported prior to removing incomplete cases. Only complete records for age, BMI, and income group were selected for the analysis. The grouped summary included N, BMI mean (SD), and age mean (SD) by income group using unweighted descriptive statistics. This summary only describes the prepared classroom dataset and cannot support causal or population-level claims. 

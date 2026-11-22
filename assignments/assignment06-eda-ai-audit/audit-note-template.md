@@ -12,9 +12,9 @@ Name the variables checked for missingness before summarizing.
 
 | Issue | Category | Why it matters | Corrected approach |
 |---|---|---|---|
-|  | Correctness |  |  |
+| Analysis cohort doesn't filter for ages 20-80 inlcusive, despite the prose saying so.  | Correctness | Incorrect data filtering misrepresents the data. | filter should use `Age >= 20, Age <= 80` instead |
 |  | Reproducibility |  |  |
-|  | Interpretation |  |  |
+| Overclaims a causal relationship between income and BMI.   | Interpretation | A descriptive summary cannot support a causal claim.| State that the comparison is purely descriptive and cannot establish a cause or population level effect. |
 |  | Stewardship |  |  |
 |  | Correctness |  |  |
 
