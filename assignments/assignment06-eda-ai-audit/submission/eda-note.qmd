@@ -1,6 +1,6 @@
 # EDA Note
 
-Setup
+## Setup
 
 ```{r}
 library(readr)
@@ -14,7 +14,7 @@ nhanes <- read_csv("examples/nhanes-equity/data/nhanes_equity_v6.csv", show_col_
 
 ## Cohort
 
-We restricted the prepared NHANES dataset to only include records of adults age 20-80 (inclusive). The missing BMI and IncomeGroup rows were counted. They would later be removed, and only complete cases were kept for the analysis. 
+We restricted the prepared NHANES dataset to only include records of adults age 20-80 (inclusive). Missingness in key variables was documented before excluding records with missing Age, BMI, or IncomeGroup values.
 
 ```{r}
 adult_cohort <- nhanes |>
@@ -29,6 +29,8 @@ kable(cohort_counts)
 ```
 
 ## Missingness
+
+Missingness is reported for all key variables. Only complete records for age, BMI, and income group were required for analysis in the Table 1-style summary.
 
 ```{r}
 key_vars <- c("BMI", "Age", "IncomeGroup", "Gender", "Race", "Cycle")
@@ -46,7 +48,9 @@ missingness <- tibble(variable = key_vars) |>
 kable(missingness)
 ```
 
-## Tabe 1-style summary
+## Table 1-style summary
+
+Rows with complete data for age, BMI, and income group were used to create this summary table. The table includes N, BMI mean (SD), and age mean (SD) by income group using unweighted descriptive statistics.
 
 ```{r}
 complete_cases <- adult_cohort |>
@@ -71,4 +75,4 @@ kable(table1)
 
 ## Methods Note
 
-We used the prepared NHANES dataset and restricted the cohort to records of adults age 20-80 (inclusive). The missingness for key variables was reported prior to removing incomplete cases. Only complete records for age, BMI, and income group were selected for the analysis. The grouped summary included N, BMI mean (SD), and age mean (SD) by income group using unweighted descriptive statistics. This summary only describes the prepared classroom dataset and cannot support causal or population-level claims. 
+We used the prepared NHANES dataset and restricted the cohort to records of adults age 20-80 (inclusive), which  also excluded records with missing age values. The missingness for all key variables was reported within the age-restricted cohort, prior to removing incomplete cases. Only complete records for age, BMI, and income group were selected for the analysis. The grouped summary included N, BMI mean (SD), and age mean (SD) by income group using unweighted descriptive statistics. This summary only describes the prepared classroom dataset and cannot support causal or population-level claims. 
