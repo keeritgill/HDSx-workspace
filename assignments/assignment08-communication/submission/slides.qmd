@@ -1,0 +1,33 @@
+---
+title: "Average BMI for low-income adults over time"
+author: "Keerit Gill"
+format:
+  revealjs:
+    slide-number: true
+    embed-resources: true
+bibliography: ../../../references.bib
+---
+
+## Question And Audience
+
+**Audience:** A health equity analyst at a regional health authority needs to determine whether average adult BMI has differed over time for low-income adults.
+
+**Question:** Does average BMI change over time for low-income adults?
+
+**Why it matters:** The pattern could help inform whether low income communities should be a focus for future community health programs at an upcoming health equity briefing. 
+
+## Evidence
+
+![](../../assignment07-dashboard/submission/dashboard-preview.png)
+
+There is a trend of average BMI increasing among low-income adults from the 1999-2000 to 2021-2023 NHANES cycles.
+
+Source note: CDC/NCHS NHANES public-use data are the source for the NHANES classroom example [@cdc-nhanes].
+
+## Limitation And Next Step
+
+**Limitation:** The evidence does not prove that there is a causal link between being low-income and increasing BMI over time. This is an unweighted, descriptive summary of a prepared classroom dataset and is not representative of the population or a specific demographic. 
+
+**Next step:** Before the briefing, the health aquity analyst should look at the BMI trends over time for middle and high-income groups to see if the trend is income-group specific.
+
+**AI-use note:** AI was not used
